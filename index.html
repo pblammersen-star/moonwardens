@@ -47,7 +47,7 @@ window.fetch=async(u,o)=>{
   return echt(u,o);
 };
 // na het laden alles bewaren, zodat het spel ook zonder internet werkt
-const bewaar=()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
+const bewaar=()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(e=>console.warn(e));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 const fout=e=>{stand.textContent='Het laden lukt niet: '+(e&&e.message||e)+'. Sluit andere tabbladen en open de pagina opnieuw.';console.error(e)};
 if(typeof DecompressionStream==='undefined'||!Engine.isWebGLAvailable(2))fout('deze browser is te oud, werk iPadOS bij');
 else new Engine({args:[],canvasResizePolicy:2,executable:'index',experimentalVK:true,fileSizes:G,focusCanvas:true,gdextensionLibs:[],canvas:document.getElementById('canvas')}).startGame({onProgress:(n,t)=>{if(t){const p=Math.min(100,Math.round(100*n/t));streep.style.width=p+'%';stand.textContent=p<100?'Het spel wordt geladen… '+p+'%':'Nog even, de kaarten worden geschud…'}}}).then(()=>{laden.style.opacity=0;bewaar();setTimeout(()=>laden.remove(),600)},fout);
