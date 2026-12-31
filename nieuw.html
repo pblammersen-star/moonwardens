@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Moonwardens</title><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html{background:#0a1030;color:#f4ead0;font:22px Georgia,serif;text-align:center;padding-top:30vh}</style></head>
+<body>De nieuwste versie wordt opgehaald…
+<script>
+// ruimt de bewaarde versie op; eigen decks staan ergens anders en blijven staan
+(async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.endsWith('/moonwardens/'))await r.unregister();for(const n of await caches.keys())if(n.startsWith('moonwardens-'))await caches.delete(n)}catch(e){console.warn(e)}location.replace('./?v='+Date.now())})();
+</script></body></html>
