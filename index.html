@@ -2,13 +2,13 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Moonwardens</title>
+<title>Dragonmoon</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Moonwardens">
+<meta name="apple-mobile-web-app-title" content="Dragonmoon">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0a1030">
 <link rel="apple-touch-icon" sizes="180x180" href="maanicoon-180.png">
@@ -24,12 +24,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;color:#f4ead0;
 </head>
 <body>
 <canvas id="canvas" tabindex="0"></canvas>
-<div id="laden"><img src="rug.jpg" alt="Achterkant van een Moonwardens-kaart"><div id="balk"><i></i></div><div id="stand" role="status">Het spel wordt geladen…</div></div>
+<div id="laden"><img src="rug.jpg" alt="Achterkant van een Dragonmoon-kaart"><div id="balk"><i></i></div><div id="stand" role="status">Het spel wordt geladen…</div></div>
 <script src="motor.js"></script>
 <script>
 {
 const stand=document.getElementById('stand'),laden=document.getElementById('laden'),streep=document.querySelector('#balk i');
-const G={"index.pck":25976928,"index.wasm":43699190};
+const G={"index.pck":25977888,"index.wasm":43699190};
 // de motor is ingepakt; de browser pakt hem tijdens het laden uit
 const echt=window.fetch.bind(window);
 window.fetch=async(u,o)=>{
