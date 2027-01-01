@@ -14,12 +14,12 @@
  "theme_color": "#0a1030",
  "icons": [
   {
-   "src": "maanicoon-192.png",
+   "src": "draakicoon-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "maanicoon-512.png",
+   "src": "draakicoon-512.png",
    "sizes": "512x512",
    "type": "image/png"
   }
