@@ -5,11 +5,11 @@
 <title>Dragonmoon</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dragonmoon">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0a1030">
 <link rel="apple-touch-icon" sizes="180x180" href="drakenkop-180.png">
 <link rel="icon" href="drakenkop-192.png">
@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;color:#f4ead0;
 <script>
 {
 const stand=document.getElementById('stand'),laden=document.getElementById('laden'),streep=document.querySelector('#balk i');
-const G={"index.pck":26929696,"index.wasm":43699190};
+const G={"index.pck":26926464,"index.wasm":43699190};
 // dezelfde taal als in het spel gekozen is
 let taal=0;try{taal=+localStorage.getItem('dragonmoon-taal')||0}catch(e){}
 const W=[['Het spel wordt geladen…','Nog even, de kaarten worden geschud…','Het laden lukt niet: ','Sluit andere tabbladen en open de pagina opnieuw.','deze browser is te oud, werk iPadOS bij'],
@@ -73,20 +73,6 @@ const meld=()=>{
   [[1,()=>location.reload(),'#d9a94e','#1d1408'],[2,()=>d.remove(),'#2a2950','#fff3d6']].forEach(([n,f,a,k])=>{const b=document.createElement('button');b.textContent=T[n];b.onclick=f;b.style.cssText='font:inherit;padding:8px 14px;border:0;border-radius:8px;background:'+a+';color:'+k;d.append(b)});
   document.body.append(d);
 };
-// hoe groot is het stuk achter de klok, als deel van de hoogte
-{const m=document.createElement('div');m.style.cssText='position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.append(m);
-window.bovenrand=()=>innerHeight?m.getBoundingClientRect().height/innerHeight:0}
-// schermvullend spelen: mag alleen na een tik; wie zelf teruggaat, houdt het gewone scherm tot hij het weer kiest
-{
-  const d=document,e=d.documentElement,nu=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
-  let wil=false,los=false;try{wil=localStorage.getItem('dragonmoon-vol')==='1'}catch(x){}
-  const in_=()=>{try{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(x=>console.warn('scherm',x))}catch(x){console.warn('scherm',x)}};
-  const uit=()=>{try{const p=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(p&&p.catch)p.catch(()=>{})}catch(x){}};
-  window.schermvol={kan:!!(d.fullscreenEnabled||d.webkitFullscreenEnabled),aan:nu,zet(a){wil=a;los=false;try{localStorage.setItem('dragonmoon-vol',a?'1':'0')}catch(x){}if(a&&!nu())in_();if(!a&&nu())uit()}};
-  const tik=()=>{if(window.schermvol.kan&&wil&&!los&&!nu())in_()};
-  for(const s of ['touchend','mouseup'])window.addEventListener(s,tik,{capture:true,passive:true});
-  for(const s of ['fullscreenchange','webkitfullscreenchange'])d.addEventListener(s,()=>{if(!nu())los=true});
-}
 const fout=e=>{stand.textContent=W[2]+(e&&e.message||e)+'. '+W[3];console.error(e)};
 if(typeof DecompressionStream==='undefined'||!Engine.isWebGLAvailable(2))fout(W[4]);
 else new Engine({args:[],canvasResizePolicy:2,executable:'index',experimentalVK:true,fileSizes:G,focusCanvas:true,gdextensionLibs:[],canvas:document.getElementById('canvas')}).startGame({onProgress:(n,t)=>{if(t){const p=Math.min(100,Math.round(100*n/t));streep.style.width=p+'%';stand.textContent=p<100?W[0]+' '+p+'%':W[1]}}}).then(()=>{laden.style.opacity=0;bewaar();setTimeout(()=>laden.remove(),600)},fout);
