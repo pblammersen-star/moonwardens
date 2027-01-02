@@ -5,11 +5,11 @@
 <title>Dragonmoon</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dragonmoon">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a1030">
 <link rel="apple-touch-icon" sizes="180x180" href="drakenkop-180.png">
 <link rel="icon" href="drakenkop-192.png">
@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;color:#f4ead0;
 <script>
 {
 const stand=document.getElementById('stand'),laden=document.getElementById('laden'),streep=document.querySelector('#balk i');
-const G={"index.pck":26928016,"index.wasm":43699190};
+const G={"index.pck":26929040,"index.wasm":43699190};
 // dezelfde taal als in het spel gekozen is
 let taal=0;try{taal=+localStorage.getItem('dragonmoon-taal')||0}catch(e){}
 const W=[['Het spel wordt geladen…','Nog even, de kaarten worden geschud…','Het laden lukt niet: ','Sluit andere tabbladen en open de pagina opnieuw.','deze browser is te oud, werk iPadOS bij'],
@@ -73,6 +73,9 @@ const meld=()=>{
   [[1,()=>location.reload(),'#d9a94e','#1d1408'],[2,()=>d.remove(),'#2a2950','#fff3d6']].forEach(([n,f,a,k])=>{const b=document.createElement('button');b.textContent=T[n];b.onclick=f;b.style.cssText='font:inherit;padding:8px 14px;border:0;border-radius:8px;background:'+a+';color:'+k;d.append(b)});
   document.body.append(d);
 };
+// hoe groot is het stuk achter de klok, als deel van de hoogte
+{const m=document.createElement('div');m.style.cssText='position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';document.body.append(m);
+window.bovenrand=()=>innerHeight?m.getBoundingClientRect().height/innerHeight:0}
 // schermvullend spelen: mag alleen na een tik; wie zelf teruggaat, houdt het gewone scherm tot hij het weer kiest
 {
   const d=document,e=d.documentElement,nu=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
