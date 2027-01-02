@@ -53,7 +53,26 @@ window.fetch=async(u,o)=>{
   return echt(u,o);
 };
 // na het laden alles bewaren, zodat het spel ook zonder internet werkt
-const bewaar=()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(e=>console.warn(e));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
+const bewaar=()=>{
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if(!('serviceWorker' in navigator))return;
+  const w=navigator.serviceWorker;let had=!!w.controller;
+  w.addEventListener('controllerchange',()=>{if(had)meld();had=true});
+  w.register('sw.js').then(r=>{
+    const kijk=()=>r.update().catch(e=>console.warn(e));kijk();
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)kijk()});
+  }).catch(e=>console.warn(e));
+};
+// er staat een nieuwe versie klaar: de speler kiest zelf wanneer, want een lopend potje gaat verloren
+const meld=()=>{
+  if(document.getElementById('nieuw'))return;
+  const T=[['Nieuwe versie klaar','Vernieuwen','Later'],['New version ready','Refresh','Later'],['Neue Version bereit','Neu laden','Später']][taal]||['Nieuwe versie klaar','Vernieuwen','Later'];
+  const d=document.createElement('div');d.id='nieuw';
+  d.style.cssText='position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);display:flex;gap:12px;align-items:center;white-space:nowrap;padding:8px 10px 8px 18px;background:#14122af2;color:#fff3d6;border:2px solid #d9a94e;border-radius:12px;font:17px Georgia,serif';
+  d.append(T[0]);
+  [[1,()=>location.reload(),'#d9a94e','#1d1408'],[2,()=>d.remove(),'#2a2950','#fff3d6']].forEach(([n,f,a,k])=>{const b=document.createElement('button');b.textContent=T[n];b.onclick=f;b.style.cssText='font:inherit;padding:8px 14px;border:0;border-radius:8px;background:'+a+';color:'+k;d.append(b)});
+  document.body.append(d);
+};
 const fout=e=>{stand.textContent=W[2]+(e&&e.message||e)+'. '+W[3];console.error(e)};
 if(typeof DecompressionStream==='undefined'||!Engine.isWebGLAvailable(2))fout(W[4]);
 else new Engine({args:[],canvasResizePolicy:2,executable:'index',experimentalVK:true,fileSizes:G,focusCanvas:true,gdextensionLibs:[],canvas:document.getElementById('canvas')}).startGame({onProgress:(n,t)=>{if(t){const p=Math.min(100,Math.round(100*n/t));streep.style.width=p+'%';stand.textContent=p<100?W[0]+' '+p+'%':W[1]}}}).then(()=>{laden.style.opacity=0;bewaar();setTimeout(()=>laden.remove(),600)},fout);
